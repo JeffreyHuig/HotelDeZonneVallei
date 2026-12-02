@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             LuxeniveauSeeder::class,
             SuiteIndelingSeeder::class,
             HotelKamerSeeder::class,
+            FacilitySeeder::class,
         ]);       
     }
 }
