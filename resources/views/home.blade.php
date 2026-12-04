@@ -43,4 +43,23 @@
         </div>
     </div>
 
+    <div class="rounded-lg py-3 px-2 w-4/5 flex flex-col mx-auto">
+        <div class="mx-auto mb-4">
+            <p class="text-lg font-semibold">Faciliteiten:</p>
+        </div>
+        <div class="grid grid-cols-12 auto-cols-auto min-w-max gap-x-3 gap-y-2 px-2">
+            @foreach ($facilities as $facility)
+            <div class="flex col-span-3">
+                <div class="bg-white p-2 col-span-1">
+                    <img src="/images/{{ $facility->icon }}" alt="Icon">
+                </div>
+                <p class="col-span-2 my-auto ml-2">{{$facility->name}}</p>
+            </div>
+            @endforeach
+        </div>
+        <div class="bg-white ml-auto mr-auto mt-8 -mb-8 w-1/5">
+            <p class="font-bold">{{$facility->name}}</p>
+        </div>
+    </div>
+
 </x-layout>
