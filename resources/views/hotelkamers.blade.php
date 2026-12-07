@@ -13,7 +13,7 @@
                     {{ $kamertype->omschrijving }}
                 </p>
                 <div class="flex">
-                    <img src="/images/group.png" width="16px" height="16px" class="aspect-square">
+                    <img src="/images/24px/group.png" width="16px" height="16px" class="aspect-square">
                     @if ($kamertype->id == 1)
                         <p>1</p>
                     @elseif ($kamertype->id == 2 || $kamertype->id == 3 || $kamertype->id == 8)
