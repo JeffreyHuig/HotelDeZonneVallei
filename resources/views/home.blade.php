@@ -43,22 +43,30 @@
         </div>
     </div>
 
-    <div class="rounded-lg py-3 px-2 w-4/5 flex flex-col mx-auto">
+    <div class="rounded-lg py-3 px-2 w-4/5 flex flex-col mx-auto" x-data="{ selected: @js($facilities->first()) }">
         <div class="mx-auto mb-4">
             <p class="text-lg font-semibold">Faciliteiten:</p>
         </div>
         <div class="grid grid-cols-12 auto-cols-auto min-w-max gap-x-3 gap-y-2 px-2">
             @foreach ($facilities as $facility)
-            <div class="flex col-span-3">
+            <button type="button"
+                    class="flex col-span-3 text-left rounded-lg p-1 hover:bg-gray-100"
+                    x-on:click="selected = @js($facility)"
+                    x-bind:class="selected?.id === {{ $facility->id }} ? 'bg-gray-100 ring-2 ring-gray-900/10' : ''">
                 <div class="bg-white p-2 col-span-1">
-                    <img src="/images/{{ $facility->icon }}" alt="Icon">
+                    <img src="/images/24px/{{ $facility->icon }}" alt="Icon">
                 </div>
                 <p class="col-span-2 my-auto ml-2">{{$facility->name}}</p>
-            </div>
+            </button>
             @endforeach
         </div>
-        <div class="bg-white ml-auto mr-auto mt-8 -mb-8 w-1/5">
-            <p class="font-bold">{{$facility->name}}</p>
+        <div class="bg-white rounded-lg border-2 border-gray-900/10 ml-auto mr-auto mt-8 w-3/5 flex flex-row gap-4 p-4"
+             x-show="selected" x-transition x-cloak>
+            <img :src="'/images/64px/' + selected?.icon" alt="Icon" class="h-16 w-16">
+            <div>
+                <p class="font-bold" x-text="selected?.name"></p>
+                <p class="mt-1 text-sm text-gray-700" x-text="selected?.description"></p>
+            </div>
         </div>
     </div>
 
