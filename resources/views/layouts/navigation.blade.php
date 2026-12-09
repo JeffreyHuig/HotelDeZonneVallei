@@ -5,7 +5,7 @@
             <div class="flex items-center">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
+                    <a href="/">
                         <img class="h-12 w-12" src="/images/zonnevallei_logo.png" alt="Hotel De Zonne Vallei">
                     </a>
                 </div>
