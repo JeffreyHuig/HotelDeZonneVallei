@@ -16,6 +16,7 @@ return new class extends Migration
             $table->integer('boekingsnummer');
             $table->foreignId('kamernummer')->constrained('hotel_kamers');
             $table->foreignId('gastnummer')->constrained('users');
+            $table->tinyInteger('groepen')->nullable();
             $table->integer('aantalgasten');
             $table->date('aankomstdatum');
             $table->date('vertrekdatum');
