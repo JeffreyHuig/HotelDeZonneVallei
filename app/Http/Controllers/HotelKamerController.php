@@ -18,10 +18,15 @@ class HotelKamerController extends Controller
             ->groupBy('bezetting_id')
             ->pluck('aantal', 'bezetting_id');
 
-        return view('hotelkamers', [
+        return view('hotelkamers.index', [
             'hotelkamers' => $hotelKamers,
             'kamertypes' => $kamertypes,
             'beschikbaarheid' => $beschikbaarheid,
         ]);
+    }
+
+    public function boeken()
+    {
+        return view('hotelkamers.boeken');
     }
 }

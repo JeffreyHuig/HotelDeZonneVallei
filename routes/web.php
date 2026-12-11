@@ -10,7 +10,10 @@ Route::controller(HomeController::class)->group(function () {
 });
 
 Route::controller(HotelKamerController::class)->group(function () {
-    Route::get('/hotelkamers', 'index');
+    Route::get('/hotelkamers', 'index')->name('hotelkamers.index');
+    Route::middleware('auth')->group(function (){
+        Route::get('/hotelkamers/boeken', 'boeken')->name('hotelkamers.boeken');
+    });
 });
 
 Route::get('/restaurant', function () {
