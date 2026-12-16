@@ -30,4 +30,9 @@ class HotelKamer extends Model
     {
         return $this->belongsTo(LiggingExtra::class);
     }
+
+    public function boeking(): BelongsTo
+    {
+        return $this->belongsTo(Boeking::class);
+    }
 }

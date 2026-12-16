@@ -24,9 +24,4 @@ class HotelKamerController extends Controller
             'beschikbaarheid' => $beschikbaarheid,
         ]);
     }
-
-    public function boeken()
-    {
-        return view('hotelkamers.boeken');
-    }
 }
