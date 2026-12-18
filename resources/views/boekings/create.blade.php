@@ -89,10 +89,6 @@
                 <x-input-error class="mt-2" :messages="$errors->get('vertrekdatum')" />
             </div>
 
-            <div class="mt-4">
-
-            </div>
-
             <div class="flex items-center gap-4 mt-6">
                 <x-primary-button>{{ __('Boek kamer') }}</x-primary-button>
             </div>
