@@ -67,7 +67,7 @@
             
             <div class="mt-4">
                 <x-input-label for="groepen" :value="__('Heeft U meer dan 1 groep? Vul hier dan het aantal groepen in, anders kunt U dit veld leeg laten.')" />
-                <x-text-input id="groepen" name="groepen" type="number" min="0" value="{{ old('groepen') }}" class="mt-1 block" autofocus autocomplete="groepen" required />
+                <x-text-input id="groepen" name="groepen" type="number" value="{{ old('groepen') }}" class="mt-1 block" autofocus autocomplete="groepen" />
                 <x-input-error class="mt-2" :messages="$errors->get('groepen')" />
             </div>
             
