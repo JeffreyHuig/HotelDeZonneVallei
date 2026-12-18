@@ -11,7 +11,7 @@
     </x-slot:heading>
 
     <div class="border-2 border-gray-900/10 rounded-lg py-3 px-2 w-full sm:w-4/5 lg:w-3/5 mx-auto mb-4 bg-white">
-        <form :action="{{ route('boekings.store') }}" method="post">
+        <form action="{{ route('boekings.store') }}" method="post">
             <p class="font-semibold text-2xl mb-3">Boek een hotelkamer:</p>
             @csrf
 
@@ -58,7 +58,7 @@
                 <x-text-input id="firstName" name="firstName" type="text" value="{{ $user->firstName }}" class="mt-1 block" autofocus autocomplete="firstName" disabled required />
                 <x-input-error class="mt-2" :messages="$errors->get('firstName')" />
             </div>
-
+            
             <div class="mt-4">
                 <x-input-label for="lastName" :value="__('Achternaam')" />
                 <x-text-input id="lastName" name="lastName" type="text" value="{{ $user->lastName }}" class="mt-1 block" autofocus autocomplete="lastName" disabled required />
@@ -66,22 +66,32 @@
             </div>
             
             <div class="mt-4">
-                <x-input-label for="groepen" :value="__('Groepen')" />
-                <x-text-input id="groepen" name="groepen" type="number" min="0" class="mt-1 block" autofocus autocomplete="groepen" required />
+                <x-input-label for="groepen" :value="__('Heeft U meer dan 1 groep? Vul hier dan het aantal groepen in, anders kunt U dit veld leeg laten.')" />
+                <x-text-input id="groepen" name="groepen" type="number" min="0" value="{{ old('groepen') }}" class="mt-1 block" autofocus autocomplete="groepen" required />
                 <x-input-error class="mt-2" :messages="$errors->get('groepen')" />
             </div>
             
             <div class="mt-4">
                 <x-input-label for="gasten" :value="__('Aantal Gasten')" />
-                <x-text-input id="gasten" name="gasten" type="number" min="0" class="mt-1 block" autofocus autocomplete="gasten" required />
+                <x-text-input id="gasten" name="gasten" type="number" min="0" value="{{ old('gasten') }}" class="mt-1 block" autofocus autocomplete="gasten" required />
                 <x-input-error class="mt-2" :messages="$errors->get('gasten')" />
             </div>
             
-            {{-- <div class="mt-4">
-                <x-input-label for="" :value="__('')" />
-                <x-text-input id="" name="" type="" class="mt-1 block" autofocus autocomplete="" />
-                <x-input-error class="mt-2" :messages="" />
-            </div> --}}
+            <div class="mt-4">
+                <x-input-label for="aankomstdatum" :value="__('Datum van aankomst')" />
+                <x-text-input id="aankomstdatum" name="aankomstdatum" type="date" min="{{ now()->toDateString() }}" value="{{ old('aankomstdatum') }}" class="mt-1 block" autofocus autocomplete="aankomstdatum" required />
+                <x-input-error class="mt-2" :messages="$errors->get('aankomstdatum')" />
+            </div>
+            
+            <div class="mt-4">
+                <x-input-label for="vertrekdatum" :value="__('Datum van vertrek')" />
+                <x-text-input id="vertrekdatum" name="vertrekdatum" type="date" value="{{ old('vertrekdatum') }}" class="mt-1 block" autofocus autocomplete="vertrekdatum" required />
+                <x-input-error class="mt-2" :messages="$errors->get('vertrekdatum')" />
+            </div>
+
+            <div class="mt-4">
+
+            </div>
 
             <div class="flex items-center gap-4 mt-6">
                 <x-primary-button>{{ __('Boek kamer') }}</x-primary-button>
